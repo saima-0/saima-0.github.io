@@ -2957,7 +2957,7 @@ footer {
 }
 
 .concept-gallery--maps {
-  grid-template-columns: minmax(0, 0.773fr) minmax(0, 1.545fr);
+  grid-template-columns: minmax(0, 860px);
 }
 
 .concept-gallery--photos {
