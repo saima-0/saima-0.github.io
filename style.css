@@ -3011,15 +3011,11 @@ footer {
 
 /* =========================================================
    PAGE TRANSITIONS
-   The project image on the home page opens into the case study.
+   Pages fade into each other.
 ========================================================= */
 
 @media (prefers-reduced-motion: no-preference) {
   @view-transition {
     navigation: auto;
-  }
-
-  .browser-frame:has(img[src="images/website.png"]) {
-    view-transition-name: cinema;
   }
 }
