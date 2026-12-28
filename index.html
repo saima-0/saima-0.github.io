@@ -26,18 +26,21 @@
   <header class="site-header">
     <nav class="wrap" aria-label="Main navigation">
       <a class="logo" href="#top" aria-label="Saima Amin, back to top"><span>Saima</span> <span>Amin</span></a>
-      <div class="nav-links">
+      <div class="menu full">
+        <button class="menu-now" type="button" aria-expanded="false" aria-controls="nav-links"><i aria-hidden="true"></i><span>Menu</span></button>
+      <div class="nav-links" id="nav-links">
         <a href="#experience">Experience</a>
         <a href="#about">About</a>
         <a href="#projects">Work</a>
         <a href="#contact">Contact</a>
+      </div>
+        <div class="scroll-progress" aria-hidden="true"></div>
       </div>
       <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to light mode">
         <span class="theme-icon" aria-hidden="true"></span>
         <span class="theme-text">Light</span>
       </button>
     </nav>
-    <div class="scroll-progress" aria-hidden="true"></div>
   </header>
 
   <main id="top">
@@ -53,16 +56,16 @@
             experiences, creative coding, and approachable technical support.
           </p>
           <div class="actions">
-            <a class="button" href="#experience">View my experience</a>
+            <a class="button" href="#experience">View my experience <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-7 7 7-7 7" /></svg></a>
             <a class="link" href="#projects">Explore selected work</a>
           </div>
         </div>
 
         <div class="pieces" aria-hidden="true">
-          <img data-drift="-0.03" src="images/home-nilou-shelf.jpg" alt="" />
-          <img data-drift="0.12" src="images/home-cinema.jpg" alt="" />
-          <img data-drift="-0.07" src="images/home-poster2.jpg" alt="" />
-          <img data-drift="0.04" src="images/home-whisper-14.jpg" alt="" />
+          <span class="window" data-project="2" data-drift="-0.03"><img src="images/home-nilou-shelf.jpg" alt="" /></span>
+          <span class="window" data-project="0" data-drift="0.12"><img src="images/home-cinema.jpg" alt="" /></span>
+          <img data-project="1" data-drift="-0.07" src="images/home-poster2.jpg" alt="" />
+          <img data-project="3" data-drift="0.04" src="images/home-whisper-14.jpg" alt="" />
         </div>
 
         <p class="big-name" aria-hidden="true"><span>Saima</span> <span>Amin</span></p>
@@ -71,9 +74,9 @@
 
     <div class="ribbon" aria-hidden="true">
       <div class="ribbon-track">
-        <span>Create</span><span>Design</span><span>Build</span><span>Connect</span><span>Support</span><span>Refine</span>
-        <span>Create</span><span>Design</span><span>Build</span><span>Connect</span><span>Support</span><span>Refine</span>
-        <span>Create</span><span>Design</span><span>Build</span><span>Connect</span><span>Support</span><span>Refine</span>
+        <span>Create</span><i></i><span>Design</span><i></i><span>Build</span><i></i><span>Connect</span><i></i><span>Support</span><i></i><span>Refine</span><i></i>
+        <span>Create</span><i></i><span>Design</span><i></i><span>Build</span><i></i><span>Connect</span><i></i><span>Support</span><i></i><span>Refine</span><i></i>
+        <span>Create</span><i></i><span>Design</span><i></i><span>Build</span><i></i><span>Connect</span><i></i><span>Support</span><i></i><span>Refine</span><i></i>
       </div>
     </div>
 
@@ -83,6 +86,8 @@
         <p class="label">Experience</p>
         <h2>Creative leadership and practical technical support.</h2>
 
+        <div class="journey">
+        <span class="journey-line" aria-hidden="true"></span>
         <article class="job">
           <div>
             <h3>Social Media Manager</h3>
@@ -131,6 +136,24 @@
                 </li>
               </ul>
         </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESULTS: cards stack up as people scroll -->
+    <section class="results" aria-labelledby="results-title">
+      <div class="wrap">
+        <div class="results-copy">
+          <p class="label">Campaign results</p>
+          <h2 id="results-title">How far the campaigns reached.</h2>
+          <p>From collaborative campaigns I helped plan, design, coordinate, or manage.</p>
+          <a class="link" href="social-media.html">See the campaigns</a>
+        </div>
+        <div class="stack">
+          <p><strong>8.9K</strong> Top content views</p>
+          <p><strong>4.5K</strong> Top accounts reached</p>
+          <p><strong>150+</strong> Event registrations supported</p>
+        </div>
       </div>
     </section>
 
@@ -145,6 +168,7 @@
             <div class="flip-inner">
               <div class="face front">
                 <p>A small introduction</p>
+                <span class="monogram" aria-hidden="true">SA</span>
                 <h3>Curious mind.<br />Intentional design.</h3>
                 <button type="button" data-flip aria-controls="creative-card">Flip to read more</button>
               </div>
@@ -174,9 +198,9 @@
               technical problems.
             </p>
             <dl>
-              <div><dt>Design & research</dt><dd>Figma, Adobe Illustrator, Adobe InDesign, Canva, UX research, HCI</dd></div>
-              <div><dt>Programming & web</dt><dd>HTML, CSS, basic JavaScript, Java (OOP), Processing</dd></div>
-              <div><dt>Tools & professional skills</dt><dd>Microsoft Excel, Tableau, team coordination, communication, technical support</dd></div>
+              <div><dt>Design & research</dt><dd><span>Figma</span><span>Adobe Illustrator</span><span>Adobe InDesign</span><span>Canva</span><span>UX research</span><span>HCI</span></dd></div>
+              <div><dt>Programming & web</dt><dd><span>HTML</span><span>CSS</span><span>basic JavaScript</span><span>Java (OOP)</span><span>Processing</span></dd></div>
+              <div><dt>Tools & professional skills</dt><dd><span>Microsoft Excel</span><span>Tableau</span><span>team coordination</span><span>communication</span><span>technical support</span></dd></div>
             </dl>
           </div>
         </div>
@@ -186,8 +210,22 @@
     <!-- PROJECTS: scrolling down moves the projects sideways -->
     <section id="projects" class="work" aria-labelledby="work-title">
       <div class="wrap work-intro">
-        <p class="label">Selected work</p>
-        <h2 id="work-title">Projects across design, content, and interactive technology.</h2>
+        <div>
+          <p class="label">Selected work</p>
+          <h2 id="work-title">Projects across design, content, and interactive technology.</h2>
+        </div>
+        <ul class="index">
+          <li><a href="#projects" data-project="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7" /></svg><span>Modern Cinema</span></a></li>
+          <li><a href="#projects" data-project="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7" /></svg><span>Campaigns</span></a></li>
+          <li><a href="#projects" data-project="2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7" /></svg><span>Nilou Florist</span></a></li>
+          <li><a href="#projects" data-project="3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7" /></svg><span>Whisper</span></a></li>
+        </ul>
+        <div class="peek" aria-hidden="true">
+          <div class="cinema"><img src="images/home-cinema.jpg" alt="" /></div>
+          <div class="social"><img src="images/home-poster1.jpg" alt="" /></div>
+          <div class="nilou"><img src="images/home-nilou-shelf.jpg" alt="" /></div>
+          <div class="whisper"><img src="images/home-whisper-14.jpg" alt="" /></div>
+        </div>
       </div>
 
       <div class="rail">
@@ -203,13 +241,13 @@
                   interface presentation to improve readability and strengthen the
                   visual story.
                 </p>
-                <p class="tools">HTML, CSS, JavaScript, Vega-Lite</p>
+                <p class="tools"><span>HTML</span> <span>CSS</span> <span>JavaScript</span> <span>Vega-Lite</span></p>
                 <div class="actions">
-                  <a class="button" href="movie-case-study.html">Read case study</a>
+                  <a class="button" href="movie-case-study.html">Read case study <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-7 7 7-7 7" /></svg></a>
                   <a class="link" href="https://midas0901.github.io/Movie-website/" target="_blank" rel="noopener noreferrer">View live project</a>
                 </div>
               </div>
-              <div class="art"><img src="images/home-cinema.jpg" alt="Homepage of The Triad of Modern Cinema, a movie studio data visualization website" /></div>
+              <div class="art"><span class="window"><img src="images/home-cinema.jpg" alt="Homepage of The Triad of Modern Cinema, a movie studio data visualization website" /></span></div>
             </article>
 
             <article class="panel social" data-name="Social media">
@@ -224,7 +262,7 @@
                   <p><strong>8.9K</strong> views</p>
                   <p><strong>4.5K</strong> reached</p>
                 </div>
-                <div class="actions"><a class="button" href="social-media.html">Explore social media work</a></div>
+                <div class="actions"><a class="button" href="social-media.html">Explore social media work <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-7 7 7-7 7" /></svg></a></div>
               </div>
               <div class="art">
                 <img src="images/home-poster4.jpg" alt="Event poster welcoming UBC students to the SFU BSA autumn fair" />
@@ -243,13 +281,13 @@
                   research and planning, and coded three versions with Claude to
                   help the team visualise the idea.
                 </p>
-                <p class="tools">UX Research, Journey Maps, Storyboards, HTML, CSS, JavaScript</p>
-                <div class="actions"><a class="button" href="nilou-case-study.html">Read the case study</a></div>
+                <p class="tools"><span>UX Research</span> <span>Journey Maps</span> <span>Storyboards</span> <span>HTML</span> <span>CSS</span> <span>JavaScript</span></p>
+                <div class="actions"><a class="button" href="nilou-case-study.html">Read the case study <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-7 7 7-7 7" /></svg></a></div>
               </div>
               <div class="art">
-                <img src="images/home-nilou-globe.jpg" alt="Coded version showing photos of arrangements on a globe" />
-                <img src="images/home-nilou-notebook.jpg" alt="Coded version showing an open notebook with an orchid page" />
-                <img src="images/home-nilou-shelf.jpg" alt="Coded version showing a wooden bookshelf with six books" />
+                <span class="window"><img src="images/home-nilou-globe.jpg" alt="Coded version showing photos of arrangements on a globe" /></span>
+                <span class="window"><img src="images/home-nilou-notebook.jpg" alt="Coded version showing an open notebook with an orchid page" /></span>
+                <span class="window"><img src="images/home-nilou-shelf.jpg" alt="Coded version showing a wooden bookshelf with six books" /></span>
               </div>
             </article>
 
@@ -263,8 +301,8 @@
                   researcher, I connected HCI principles to interface decisions,
                   documented the design rationale, and supported the prototype design.
                 </p>
-                <p class="tools">UX Research, Documentation, Figma, HCI</p>
-                <div class="actions"><a class="button" href="whisper-case-study.html">Read the case study</a></div>
+                <p class="tools"><span>UX Research</span> <span>Documentation</span> <span>Figma</span> <span>HCI</span></p>
+                <div class="actions"><a class="button" href="whisper-case-study.html">Read the case study <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-7 7 7-7 7" /></svg></a></div>
               </div>
               <div class="art">
                 <img src="images/home-whisper-16.jpg" alt="Whisper screen asking whether the user is a teacher or a student" />
@@ -306,21 +344,22 @@
           </p>
           <div>
             <div class="actions">
-              <a class="button" href="mailto:sba195@sfu.ca">Email me</a>
+              <a class="button" href="mailto:sba195@sfu.ca">Email me <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-7 7 7-7 7" /></svg></a>
               <a class="link" href="https://github.com/saima-0" target="_blank" rel="noopener noreferrer">View GitHub</a>
             </div>
-            <p class="email">sba195@sfu.ca</p>
+            <p class="email"><span>sba195@sfu.ca</span> <button type="button" id="copy-email" class="link">Copy</button></p>
           </div>
         </div>
       </div>
     </section>
   </main>
 
-  <footer>
+  <footer class="site-footer">
     <div class="wrap">
       <p>Designed and developed by Saima Amin.</p>
       <p>HTML · CSS · JavaScript</p>
     </div>
+    <p class="end-name" aria-hidden="true">Saima Amin</p>
   </footer>
 
   <script src="home.js"></script>

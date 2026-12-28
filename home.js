@@ -6,6 +6,18 @@ const clamp = (value, min = 0, max = 1) => Math.min(max, Math.max(min, value));
 const ease = (t) => t * t * (3 - 2 * t);
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
+// Puts each word of an element in its own span, so words can light up in turn.
+function splitWords(element) {
+  const words = element.textContent.trim().split(/\s+/);
+  element.replaceChildren();
+  return words.map((word) => {
+    const span = document.createElement("span");
+    span.textContent = word;
+    element.append(span, " ");
+    return span;
+  });
+}
+
 // Theme ---------------------------------------------------------------------
 const themeToggle = $("#theme-toggle");
 
@@ -46,7 +58,7 @@ $$("[data-flip]").forEach((button) => {
 const opening = $(".opening");
 const bigWords = $$(".big-name span");
 const logoWords = $$(".logo span");
-const pieces = $$(".pieces img");
+const pieces = $$(".pieces > *");
 const copy = $(".opening-copy");
 const ribbon = $(".ribbon-track");
 const rail = $(".rail");
@@ -54,6 +66,13 @@ const pin = $(".pin");
 const track = $(".track");
 const panels = $$(".panel");
 const arts = panels.map((panel) => panel.querySelector(".art"));
+const journey = $(".journey");
+const jobs = $$(".job");
+const menu = $(".menu");
+const indexLinks = $$(".index a");
+const peeks = $$(".peek > *");
+const endName = $(".end-name");
+const litWords = splitWords($(".large"));
 const progressBar = $(".scroll-progress");
 const last = panels.length - 1;
 
@@ -84,12 +103,15 @@ function fitName() {
   const line = stacked ? Math.max(...widths) : bigWords[1].offsetLeft + widths[1] - bigWords[0].offsetLeft;
   const room = name.clientWidth * 0.99;
   const tallest = window.innerHeight * (stacked ? 0.17 : 0.27);
+  // The name at the foot of the page always runs edge to edge on one line.
+  root.style.setProperty("--end-size", "100px");
+  root.style.setProperty("--end-size", `${(root.clientWidth * 0.95 / endName.scrollWidth) * 100}px`);
   root.style.setProperty("--name-size", `${Math.min((room / line) * 100, tallest)}px`);
 }
 
 function measure() {
   const pageY = window.scrollY;
-  [...bigWords, ...pieces, copy, track, ...arts].forEach((item) => (item.style.transform = ""));
+  [...bigWords, ...pieces, copy, track, ...panels, ...arts].forEach((item) => (item.style.transform = ""));
   copy.style.opacity = "";
   rail.style.height = "";
 
@@ -116,7 +138,7 @@ function measure() {
     height: window.innerHeight,
     step: window.innerHeight * 0.95,
     offsets: panels.map((panel) => Math.min(panel.offsetLeft, track.scrollWidth - viewport)),
-    ribbonLoop: ribbon.children[6].offsetLeft - ribbon.children[0].offsetLeft,
+    ribbonLoop: ribbon.children[12].offsetLeft - ribbon.children[0].offsetLeft,
   };
 
   if (railOn) rail.style.height = `${pin.offsetHeight + layout.step * last}px`;
@@ -169,6 +191,11 @@ function draw() {
   const y = window.scrollY;
   progressBar.style.transform = `scaleX(${clamp(y / Math.max(1, root.scrollHeight - layout.height))})`;
 
+  menu.classList.toggle("full", y < layout.height * 0.6);
+  drawJourney();
+  drawIndex();
+  drawWords();
+
   if (!reducedMotion.matches) {
     ribbon.style.transform = `translate3d(${-((y * 0.55) % layout.ribbonLoop)}px, 0, 0)`;
   }
@@ -177,6 +204,69 @@ function draw() {
   else root.classList.toggle("at-opening", y < 8);
 
   if (railOn) drawGallery();
+}
+
+// The line beside the jobs draws itself as they come into view.
+function drawJourney() {
+  const box = journey.getBoundingClientRect();
+  if (reducedMotion.matches) {
+    journey.style.setProperty("--drawn", 1);
+    jobs.forEach((job) => job.classList.add("reached"));
+    return;
+  }
+  const reach = layout.height * 0.68;
+  journey.style.setProperty("--drawn", clamp((reach - box.top) / box.height).toFixed(4));
+  jobs.forEach((job) => job.classList.toggle("reached", job.getBoundingClientRect().top + 24 < reach));
+}
+
+// The project list: an arrow marks the name nearest the middle of the screen.
+let pointed = -1;
+let shown = -1;
+function showProject(index) {
+  if (index === shown) return;
+  shown = index;
+  indexLinks.forEach((link, i) => link.classList.toggle("on", i === index));
+  peeks.forEach((peek, i) => peek.classList.toggle("on", i === index));
+}
+
+function drawIndex() {
+  if (pointed >= 0) return showProject(pointed);
+  const first = indexLinks[0].getBoundingClientRect();
+  const end = indexLinks[last].getBoundingClientRect();
+  // Runs through the whole list while it crosses the screen.
+  const t = clamp((layout.height * 0.78 - first.top) / (layout.height * 0.5 + (end.bottom - first.top) * 0.4));
+  showProject(Math.min(last, Math.floor(t * (last + 1))));
+}
+
+indexLinks.forEach((link, index) => {
+  const point = () => {
+    pointed = index;
+    showProject(index);
+  };
+  link.addEventListener("pointerenter", (event) => event.pointerType === "mouse" && point());
+  link.addEventListener("focus", () => link.matches(":focus-visible") && point());
+  const leave = () => {
+    pointed = -1;
+    requestDraw();
+  };
+  link.addEventListener("pointerleave", leave);
+  link.addEventListener("blur", leave);
+  link.addEventListener("click", (event) => {
+    event.preventDefault();
+    openProject(index);
+  });
+});
+
+// Words in the About statement light up as they are read, and the closing name
+// rises at the foot of the page.
+function drawWords() {
+  if (reducedMotion.matches) return;
+  const box = litWords[0].parentElement.getBoundingClientRect();
+  const read = clamp((layout.height * 0.88 - box.top) / (layout.height * 0.38)) * (litWords.length + 4);
+  litWords.forEach((word, index) => (word.style.opacity = (0.22 + 0.78 * clamp((read - index) / 4)).toFixed(2)));
+  const foot = endName.parentElement.getBoundingClientRect();
+  const rise = clamp((layout.height - foot.top) / Math.min(foot.height, layout.height));
+  endName.style.transform = `translateY(${(1 - rise) * 60}%)`;
 }
 
 // The name travels into the header while the work drifts sideways.
@@ -208,6 +298,13 @@ function drawGallery() {
   track.style.transform = `translate3d(${-x}px, 0, 0)`;
   arts.forEach((art, index) => {
     art.style.transform = `translate3d(${clamp(index - at, -1, 1) * layout.viewport * 0.14}px, 0, 0)`;
+  });
+  // Neighbouring projects sit slightly back, and come forward as they arrive.
+  panels.forEach((panel, index) => {
+    const away = Math.min(1, Math.abs(index - at));
+    const side = Math.sign(index - at);
+    panel.style.transform = `perspective(1500px) rotateY(${-side * away * 14}deg) scale(${1 - away * 0.08})`;
+    panel.style.setProperty("--dim", (away * 0.55).toFixed(3));
   });
   setCurrent(at);
   if (galleryNow !== target) requestDraw();
@@ -281,9 +378,239 @@ measure();
 const sectionObserver = new IntersectionObserver(
   (entries) => {
     entries.forEach((entry) => {
-      $(`.nav-links a[href="#${entry.target.id}"]`)?.classList.toggle("active", entry.isIntersecting);
+      const link = $(`.nav-links a[href="#${entry.target.id}"]`);
+      link?.classList.toggle("active", entry.isIntersecting);
+      if (link && entry.isIntersecting) $(".menu-now span").textContent = link.textContent;
     });
   },
   { rootMargin: "-45% 0px -54% 0px" }
 );
 $$("main section[id]").forEach((section) => sectionObserver.observe(section));
+
+// Headings and cards rise into place the first time they are seen ------------
+if (!reducedMotion.matches) {
+  const risers = $$(".section .label, .section h2, .job > *, .about-grid > *, .work-intro > *, .education .wrap > *, .contact .wrap > *");
+  const riseObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting && entry.boundingClientRect.top > 0) return;
+        entry.target.classList.add("risen");
+        riseObserver.unobserve(entry.target);
+      });
+    },
+    { rootMargin: "0px 0px -8% 0px" }
+  );
+  risers.forEach((item) => {
+    item.classList.add("rise");
+    riseObserver.observe(item);
+  });
+}
+
+// Pictures lean gently towards the cursor -----------------------------------
+if (!reducedMotion.matches && window.matchMedia("(pointer: fine)").matches) {
+  [$(".stage"), ...panels].forEach((area) => {
+    area.addEventListener("pointermove", (event) => {
+      const box = area.getBoundingClientRect();
+      area.style.setProperty("--mx", ((event.clientX - box.left) / box.width - 0.5).toFixed(3));
+      area.style.setProperty("--my", ((event.clientY - box.top) / box.height - 0.5).toFixed(3));
+    });
+    area.addEventListener("pointerleave", () => {
+      area.style.setProperty("--mx", 0);
+      area.style.setProperty("--my", 0);
+    });
+  });
+}
+
+// Drag the pictures in the opening. A plain click opens that project --------
+let topLayer = 5;
+pieces.forEach((piece) => {
+  let grab = null;
+  let x = 0;
+  let y = 0;
+  let moved = false;
+
+  piece.addEventListener("dragstart", (event) => event.preventDefault());
+  piece.addEventListener("pointerdown", (event) => {
+    if (event.button !== 0) return;
+    grab = { x: event.clientX - x, y: event.clientY - y, startX: event.clientX, startY: event.clientY };
+    moved = false;
+    piece.setPointerCapture(event.pointerId);
+    piece.classList.add("grabbed");
+    piece.style.zIndex = topLayer += 1;
+  });
+  piece.addEventListener("pointermove", (event) => {
+    if (!grab) return;
+    if (Math.hypot(event.clientX - grab.startX, event.clientY - grab.startY) > 6) moved = true;
+    if (!moved) return;
+    x = event.clientX - grab.x;
+    y = event.clientY - grab.y;
+    piece.style.setProperty("--dx", `${x}px`);
+    piece.style.setProperty("--dy", `${y}px`);
+  });
+  const release = () => {
+    grab = null;
+    piece.classList.remove("grabbed");
+  };
+  piece.addEventListener("pointerup", release);
+  piece.addEventListener("pointercancel", () => {
+    moved = true;
+    release();
+  });
+  piece.addEventListener("click", () => {
+    if (!moved) openProject(Number(piece.dataset.project));
+  });
+});
+
+function openProject(index) {
+  if (railOn) goTo(index);
+  else {
+    pin.scrollIntoView();
+    goTo(index);
+  }
+}
+
+// Click a picture in a project to bring it to the front ---------------------
+arts.forEach((art) => {
+  const items = [...art.children];
+  if (items.length < 2) return;
+  items.forEach((item, index) => {
+    item.dataset.slot = index + 1;
+    item.tabIndex = 0;
+    item.setAttribute("role", "button");
+    const image = item.matches("img") ? item : item.querySelector("img");
+    item.setAttribute("aria-label", `Bring to front: ${image.alt}`);
+    const bringForward = () => {
+      const front = items.find((other) => other.dataset.slot === "3");
+      if (front === item) {
+        // Clicking the front picture sends it back and shows the next one.
+        items.forEach((other) => (other.dataset.slot = (Number(other.dataset.slot) % 3) + 1));
+      } else {
+        front.dataset.slot = item.dataset.slot;
+        item.dataset.slot = "3";
+      }
+    };
+    item.addEventListener("click", bringForward);
+    item.addEventListener("keydown", (event) => {
+      if (event.key !== "Enter" && event.key !== " ") return;
+      event.preventDefault();
+      bringForward();
+    });
+  });
+});
+
+// Drag the gallery sideways with a mouse. Touch already swipes --------------
+{
+  let hold = null;
+  track.addEventListener("dragstart", (event) => event.preventDefault());
+  track.addEventListener("pointerdown", (event) => {
+    if (!railOn || event.pointerType !== "mouse" || event.button !== 0) return;
+    if (event.target.closest("a, button, [role=button], p, h3")) return;
+    hold = { x: event.clientX, scroll: window.scrollY, from: current };
+    track.setPointerCapture(event.pointerId);
+    track.classList.add("dragging");
+  });
+  track.addEventListener("pointermove", (event) => {
+    if (!hold) return;
+    const y = hold.scroll - ((event.clientX - hold.x) / panels[0].offsetWidth) * layout.step;
+    window.scrollTo({ top: clamp(y, layout.railTop, layout.railTop + last * layout.step), behavior: "instant" });
+  });
+  const drop = (event) => {
+    if (!hold) return;
+    const dx = event.clientX - hold.x;
+    const { from } = hold;
+    hold = null;
+    track.classList.remove("dragging");
+    if (Math.abs(dx) > 60) goTo(from + (dx < 0 ? Math.max(1, Math.round(-dx / panels[0].offsetWidth)) : Math.min(-1, -Math.round(dx / panels[0].offsetWidth))));
+    else goTo(from);
+  };
+  track.addEventListener("pointerup", drop);
+  track.addEventListener("pointercancel", drop);
+}
+
+// The flip card tilts with the cursor, and flips when clicked anywhere ------
+flip.addEventListener("click", (event) => {
+  if (!event.target.closest("button")) flip.querySelector(flip.classList.contains("flipped") ? ".back button" : ".front button").click();
+});
+if (!reducedMotion.matches && window.matchMedia("(pointer: fine)").matches) {
+  flip.addEventListener("pointermove", (event) => {
+    const box = flip.getBoundingClientRect();
+    flip.style.setProperty("--tilt-y", `${((event.clientX - box.left) / box.width - 0.5) * 16}deg`);
+    flip.style.setProperty("--tilt-x", `${((event.clientY - box.top) / box.height - 0.5) * -12}deg`);
+  });
+  flip.addEventListener("pointerleave", () => {
+    flip.style.setProperty("--tilt-x", "0deg");
+    flip.style.setProperty("--tilt-y", "0deg");
+  });
+}
+
+// "Let's connect." letters jump away from the cursor ------------------------
+{
+  const title = $(".contact h2");
+  const words = title.textContent.trim().split(" ");
+  title.setAttribute("aria-label", words.join(" "));
+  title.replaceChildren();
+  words.forEach((word, index) => {
+    const group = document.createElement("span");
+    group.className = "word";
+    group.setAttribute("aria-hidden", "true");
+    [...word].forEach((letter) => {
+      const span = document.createElement("span");
+      span.textContent = letter;
+      group.append(span);
+    });
+    title.append(index ? " " : "", group);
+  });
+}
+
+// Copy the email address ----------------------------------------------------
+$("#copy-email").addEventListener("click", async (event) => {
+  const button = event.currentTarget;
+  try {
+    await navigator.clipboard.writeText("sba195@sfu.ca");
+    button.textContent = "Copied";
+  } catch (error) {
+    // Clipboard blocked: select the address so it can be copied by hand.
+    window.getSelection().selectAllChildren($(".email span"));
+    button.textContent = "Selected";
+  }
+  setTimeout(() => (button.textContent = "Copy"), 2000);
+});
+
+// A small label by the cursor says what each picture does -------------------
+if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+  const tag = document.createElement("div");
+  tag.className = "cursor-tag";
+  tag.setAttribute("aria-hidden", "true");
+  document.body.append(tag);
+
+  document.addEventListener("pointermove", (event) => {
+    const target = event.target;
+    let text = "";
+    if (!(target instanceof Element)) return;
+    if (target.closest(".pieces > *")) text = "Drag me, or click to open";
+    else if (target.closest("[data-slot]")) text = "Click to shuffle";
+    else if (target.closest(".flip") && !target.closest("button")) text = "Flip";
+    if (text) tag.textContent = text;
+    tag.classList.toggle("on", Boolean(text));
+    const x = Math.min(event.clientX + 16, root.clientWidth - tag.offsetWidth - 8);
+    tag.style.transform = `translate(${x}px, ${event.clientY + 18}px)`;
+  });
+  window.addEventListener("scroll", () => tag.classList.remove("on"), { passive: true });
+}
+
+// The menu folds down to the current section. Click, hover or tab opens it ---
+{
+  const button = $(".menu-now");
+  const setOpen = (open) => {
+    menu.classList.toggle("open", open);
+    button.setAttribute("aria-expanded", String(open));
+  };
+  button.addEventListener("click", () => setOpen(!menu.classList.contains("open")));
+  menu.addEventListener("pointerenter", (event) => event.pointerType === "mouse" && setOpen(true));
+  menu.addEventListener("pointerleave", (event) => event.pointerType === "mouse" && setOpen(false));
+  $(".nav-links").addEventListener("focusin", () => setOpen(true));
+  $(".nav-links").addEventListener("click", () => setOpen(false));
+  document.addEventListener("focusin", (event) => !menu.contains(event.target) && setOpen(false));
+  document.addEventListener("pointerdown", (event) => !menu.contains(event.target) && setOpen(false));
+  document.addEventListener("keydown", (event) => event.key === "Escape" && setOpen(false));
+}
