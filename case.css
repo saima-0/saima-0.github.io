@@ -55,6 +55,16 @@
   .step { position: sticky; top: calc(var(--head) + 12px); min-height: min(calc(100svh - var(--head) - 40px), 700px); }
 }
 
+/* Design principles */
+.principles { padding-bottom: 0; }
+.pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; margin-top: clamp(40px, 5vw, 72px); }
+.pair .step { position: static; min-height: 0; grid-template-columns: minmax(0, 1fr); grid-template-rows: 1fr auto auto; gap: 20px; }
+.pair h3 { align-self: start; margin: 0; font-size: clamp(1.7rem, 2.9vw, 2.9rem); }
+.pair dl { margin: 8px 0 0; }
+.pair dl div { border-color: color-mix(in srgb, currentColor 30%, transparent); }
+.pair dt { padding: 0; }
+.pair dd { display: block; color: inherit; }
+
 /* Final posters */
 .posters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3vw; margin-top: clamp(40px, 5vw, 72px); }
 .posters figure { margin: 0; }
@@ -75,7 +85,7 @@
 .zoom button { position: fixed; top: 18px; right: 18px; min-height: 46px; padding: 0 22px; background: #ffffff; color: #150e1b; border: 0; border-radius: 99px; font-weight: 600; }
 
 @media (max-width: 760px) {
-  .hero, .columns, .study, .step { grid-template-columns: minmax(0, 1fr); }
+  .hero, .columns, .study, .step, .pair { grid-template-columns: minmax(0, 1fr); }
   .hero { min-height: 0; gap: 24px; }
   .hero h1 { font-size: 21vw; }
   .hero .lead { font-size: 1.05rem; }

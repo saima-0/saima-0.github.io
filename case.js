@@ -84,7 +84,7 @@ if (!reducedMotion.matches) {
     },
     { rootMargin: "0px 0px -8% 0px" }
   );
-  $$(".section .label, .section h2, .columns > *, .intro, .study > *, .posters > *, .education .wrap > *, .contact .wrap > *").forEach((item) => {
+  $$(".section .label, .section h2, .columns > *, .intro, .study > *, .pair > *, .posters > *, .education .wrap > *, .contact .wrap > *").forEach((item) => {
     item.classList.add("rise");
     observer.observe(item);
   });
