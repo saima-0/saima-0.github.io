@@ -272,7 +272,6 @@ html[data-theme="light"] { --glow: rgba(183, 162, 200, 0.5); --shadow: 0 2px 6px
 .job ul { padding: 0; list-style: none; gap: 0; color: var(--muted); }
 .job li { padding-block: 16px; border-top: 1px solid var(--line); }
 .job li:first-child { padding-top: 0; border: 0; }
-.incoming { width: fit-content; margin-bottom: 14px; padding: 4px 13px; border: 1px solid var(--accent); border-radius: 99px; font-size: 0.875rem; font-weight: 600; line-height: 1.4; }
 
 .about { background: radial-gradient(50vw 44vw at 8% 74%, var(--glow), transparent 70%), var(--soft); }
 .face { position: relative; border-radius: 28px; box-shadow: var(--shadow); }
