@@ -3,195 +3,94 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Saima Amin | Designer & Creative Technologist</title>
   <meta
     name="description"
     content="Portfolio of Saima Amin, an Interactive Arts and Technology student working across design, social media, creative coding, and technical support."
   />
 
-  <title>Saima Amin | Designer & Creative Technologist</title>
-
   <script>
-    const savedTheme = localStorage.getItem("saima-portfolio-theme");
-    if (savedTheme === "light") {
-      document.documentElement.dataset.theme = "light";
-    }
+    try {
+      if (localStorage.getItem("saima-portfolio-theme") === "light") {
+        document.documentElement.dataset.theme = "light";
+      }
+    } catch (error) {}
   </script>
 
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="home.css" />
 </head>
 
 <body>
-  <div class="scroll-progress" aria-hidden="true"></div>
+  <a class="skip" href="#experience">Skip to content</a>
 
   <header class="site-header">
-    <nav class="container navigation" aria-label="Main navigation">
-      <a class="logo" href="#top" aria-label="Return to the top of the homepage">
-        <span>SA</span>
-      </a>
-
+    <nav class="wrap" aria-label="Main navigation">
+      <a class="logo" href="#top" aria-label="Saima Amin, back to top"><span>Saima</span> <span>Amin</span></a>
       <div class="nav-links">
         <a href="#experience">Experience</a>
-        <a href="#projects">Work</a>
         <a href="#about">About</a>
+        <a href="#projects">Work</a>
         <a href="#contact">Contact</a>
       </div>
-
-      <button
-        id="theme-toggle"
-        class="theme-toggle"
-        type="button"
-        aria-label="Switch to light mode"
-      >
-        <span class="theme-icon" aria-hidden="true">☀</span>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to light mode">
+        <span class="theme-icon" aria-hidden="true"></span>
         <span class="theme-text">Light</span>
       </button>
     </nav>
+    <div class="scroll-progress" aria-hidden="true"></div>
   </header>
 
   <main id="top">
-    <!-- HERO -->
-    <section class="hero container" aria-labelledby="hero-title">
-      <div class="hero-copy reveal">
-        <p class="eyebrow">
-          <span class="status-dot" aria-hidden="true"></span>
-          Designer · Content Creator · Creative Technologist
-        </p>
-
-        <h1 id="hero-title">
-          I turn ideas into
-          <span class="accent-text">clear, engaging experiences.</span>
-        </h1>
-
-        <p class="hero-description">
-          I’m Saima, an Interactive Arts & Technology student at Simon Fraser
-          University. I work across visual design, social media, user-centred
-          experiences, creative coding, and approachable technical support.
-        </p>
-
-        <div class="hero-actions">
-          <a class="primary-button" href="#experience">
-            View my experience
-            <span aria-hidden="true">↘</span>
-          </a>
-
-          <a class="text-button" href="#projects">
-            Explore selected work
-            <span aria-hidden="true">↗</span>
-          </a>
-        </div>
-
-        <div class="hero-meta" aria-label="Quick information">
-          <p><span>Based in</span> Burnaby, BC</p>
-          <p><span>Focus</span> Design, content, creative code, support</p>
-        </div>
-      </div>
-
-      <!-- INTERACTIVE FLIP CARD -->
-      <div class="hero-art reveal" data-spotlight>
-        <div class="hero-grid" aria-hidden="true"></div>
-        <div class="hero-orb orb-one" aria-hidden="true"></div>
-        <div class="hero-orb orb-two" aria-hidden="true"></div>
-
-        <div class="flip-shell" data-tilt>
-          <div class="flip-card" id="creative-card">
-            <div class="flip-face flip-front">
-              <div class="flip-topline">
-                <span>Creative profile</span>
-                <span>01 / 02</span>
-              </div>
-
-              <div class="monogram" aria-hidden="true">SA</div>
-
-              <div>
-                <p class="flip-kicker">A small introduction</p>
-                <h2>Curious mind.<br />Intentional design.</h2>
-              </div>
-
-              <button
-                class="flip-button"
-                type="button"
-                data-flip-button
-                aria-controls="creative-card"
-                aria-pressed="false"
-              >
-                Flip to read more
-                <span aria-hidden="true">↻</span>
-              </button>
-            </div>
-
-            <div class="flip-face flip-back">
-              <div class="flip-topline">
-                <span>What drives me</span>
-                <span>02 / 02</span>
-              </div>
-
-              <p class="back-statement">
-                I love to
-                <strong>create, design, and build.</strong>
-              </p>
-
-              <p class="back-description">
-                I enjoy turning early ideas into useful experiences—whether I’m
-                designing a campaign, prototyping an interface, coding an
-                interactive project, or helping someone solve a technical issue.
-              </p>
-
-              <div class="creative-words" aria-label="Creative interests">
-                <span>Create</span>
-                <span>Design</span>
-                <span>Build</span>
-                <span>Support</span>
-              </div>
-
-              <button
-                class="flip-button"
-                type="button"
-                data-flip-button
-                aria-controls="creative-card"
-                aria-pressed="true"
-              >
-                Flip back
-                <span aria-hidden="true">↻</span>
-              </button>
-            </div>
+    <!-- OPENING: the big name shrinks into the header as people scroll -->
+    <section class="opening" aria-labelledby="hero-title">
+      <div class="stage">
+        <div class="opening-copy">
+          <p class="roles">Designer · Content Creator · Creative Technologist</p>
+          <h1 id="hero-title">I turn ideas into clear, engaging experiences.</h1>
+          <p class="lead">
+            I’m Saima, an Interactive Arts & Technology student at Simon Fraser
+            University. I work across visual design, social media, user-centred
+            experiences, creative coding, and approachable technical support.
+          </p>
+          <div class="actions">
+            <a class="button" href="#experience">View my experience</a>
+            <a class="link" href="#projects">Explore selected work</a>
           </div>
         </div>
+
+        <div class="pieces" aria-hidden="true">
+          <img data-drift="-0.03" src="images/home-nilou-shelf.jpg" alt="" />
+          <img data-drift="0.12" src="images/home-cinema.jpg" alt="" />
+          <img data-drift="-0.07" src="images/home-poster2.jpg" alt="" />
+          <img data-drift="0.04" src="images/home-whisper-14.jpg" alt="" />
+        </div>
+
+        <p class="big-name" aria-hidden="true"><span>Saima</span> <span>Amin</span></p>
       </div>
     </section>
 
-    <div class="word-ribbon" aria-hidden="true">
-      <div class="word-ribbon-track">
-        <span>CREATE</span><i>✦</i><span>DESIGN</span><i>✦</i><span>BUILD</span><i>✦</i>
-        <span>CONNECT</span><i>✦</i><span>SUPPORT</span><i>✦</i><span>REFINE</span><i>✦</i>
-        <span>CREATE</span><i>✦</i><span>DESIGN</span><i>✦</i><span>BUILD</span><i>✦</i>
-        <span>CONNECT</span><i>✦</i><span>SUPPORT</span><i>✦</i><span>REFINE</span><i>✦</i>
+    <div class="ribbon" aria-hidden="true">
+      <div class="ribbon-track">
+        <span>Create</span><span>Design</span><span>Build</span><span>Connect</span><span>Support</span><span>Refine</span>
+        <span>Create</span><span>Design</span><span>Build</span><span>Connect</span><span>Support</span><span>Refine</span>
+        <span>Create</span><span>Design</span><span>Build</span><span>Connect</span><span>Support</span><span>Refine</span>
       </div>
     </div>
 
-    <!-- EXPERIENCE: MOVED UP BECAUSE IT IS A PRIMARY STRENGTH -->
-    <section id="experience" class="section experience-section">
-      <div class="container">
-        <div class="section-intro reveal">
-          <p class="section-index">01</p>
-          <p class="section-label">Experience</p>
-          <h2>Creative leadership and practical technical support.</h2>
-        </div>
+    <!-- EXPERIENCE -->
+    <section id="experience" class="section">
+      <div class="wrap">
+        <p class="label">Experience</p>
+        <h2>Creative leadership and practical technical support.</h2>
 
-        <div class="timeline">
-          <article class="timeline-item primary-experience reveal">
-            <div class="timeline-date">Sep 2024 - May 2026</div>
-
-            <div class="timeline-content">
-              <div class="timeline-title-row">
-                <div>
-                  <h3>Social Media Manager</h3>
-                  <p>Bangladeshi Students’ Association (SFU) · Burnaby, BC</p>
-                </div>
-
-                <a class="small-link" href="social-media.html">Explore work ↗</a>
-              </div>
-
-              <ul>
+        <article class="job">
+          <div>
+            <h3>Social Media Manager</h3>
+            <p class="place">Bangladeshi Students’ Association (SFU) · Burnaby, BC</p>
+            <p class="date">Sep 2024 - May 2026</p>
+            <a class="link" href="social-media.html">Explore work</a>
+          </div>
+          <ul>
                 <li>
                   Led a three-member team to deliver marketing initiatives on
                   schedule through coordination and task management.
@@ -209,21 +108,15 @@
                   member inquiries.
                 </li>
               </ul>
-            </div>
-          </article>
+        </article>
 
-          <article class="timeline-item reveal">
-            <div class="timeline-date">May - Aug 2024</div>
-
-            <div class="timeline-content">
-              <div class="timeline-title-row">
-                <div>
-                  <h3>Technical Support Assistant</h3>
-                  <p>Fraser International College · Burnaby, BC</p>
-                </div>
-              </div>
-
-              <ul>
+        <article class="job">
+          <div>
+            <h3>Technical Support Assistant</h3>
+            <p class="place">Fraser International College · Burnaby, BC</p>
+            <p class="date">May - Aug 2024</p>
+          </div>
+          <ul>
                 <li>
                   Supported password resets, authentication issues, Wi-Fi
                   configuration, account setup, and system-access problems.
@@ -237,244 +130,199 @@
                   communicating progress, and following up to confirm resolution.
                 </li>
               </ul>
-            </div>
-          </article>
-        </div>
+        </article>
       </div>
     </section>
 
     <!-- ABOUT -->
-    <section id="about" class="section container">
-      <div class="section-intro reveal">
-        <p class="section-index">02</p>
-        <p class="section-label">About</p>
+    <section id="about" class="section about">
+      <div class="wrap">
+        <p class="label">About</p>
         <h2>I care about how an experience looks, works, and feels.</h2>
-      </div>
 
-      <div class="about-layout">
-        <div class="about-copy reveal">
-          <p class="large-copy">
-            I am pursuing a Bachelor of Science in Interactive Arts & Technology
-            at Simon Fraser University.
-          </p>
-
-          <p>
-            My work combines visual communication, user-centred design,
-            technology, and community engagement. I enjoy moving between
-            creative and practical challenges—from designing social content and
-            prototypes to building interactive projects and helping users solve
-            technical problems.
-          </p>
-        </div>
-
-        <div class="capability-list reveal">
-          <article>
-            <span>01</span>
-            <div>
-              <h3>Design & research</h3>
-              <p>Figma, Adobe Illustrator, Adobe InDesign, Canva, UX research, HCI</p>
+        <div class="about-grid">
+          <div class="flip" id="creative-card">
+            <div class="flip-inner">
+              <div class="face front">
+                <p>A small introduction</p>
+                <h3>Curious mind.<br />Intentional design.</h3>
+                <button type="button" data-flip aria-controls="creative-card">Flip to read more</button>
+              </div>
+              <div class="face back" inert>
+                <p>What drives me</p>
+                <h3>I love to create, design, and build.</h3>
+                <p>
+                  I enjoy turning early ideas into useful experiences, whether I’m
+                  designing a campaign, prototyping an interface, coding an
+                  interactive project, or helping someone solve a technical issue.
+                </p>
+                <button type="button" data-flip aria-controls="creative-card">Flip back</button>
+              </div>
             </div>
-          </article>
+          </div>
 
-          <article>
-            <span>02</span>
-            <div>
-              <h3>Programming & web</h3>
-              <p>HTML, CSS, basic JavaScript, Java (OOP), Processing</p>
-            </div>
-          </article>
-
-          <article>
-            <span>03</span>
-            <div>
-              <h3>Tools & professional skills</h3>
-              <p>Microsoft Excel, Tableau, team coordination, communication, technical support</p>
-            </div>
-          </article>
+          <div class="about-copy">
+            <p class="large">
+              I am pursuing a Bachelor of Science in Interactive Arts & Technology
+              at Simon Fraser University.
+            </p>
+            <p>
+              My work combines visual communication, user-centred design,
+              technology, and community engagement. I enjoy moving between
+              creative and practical challenges, from designing social content and
+              prototypes to building interactive projects and helping users solve
+              technical problems.
+            </p>
+            <dl>
+              <div><dt>Design & research</dt><dd>Figma, Adobe Illustrator, Adobe InDesign, Canva, UX research, HCI</dd></div>
+              <div><dt>Programming & web</dt><dd>HTML, CSS, basic JavaScript, Java (OOP), Processing</dd></div>
+              <div><dt>Tools & professional skills</dt><dd>Microsoft Excel, Tableau, team coordination, communication, technical support</dd></div>
+            </dl>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- PROJECTS -->
-    <section id="projects" class="section work-section">
-      <div class="container">
-        <div class="section-intro reveal">
-          <p class="section-index">03</p>
-          <p class="section-label">Selected work</p>
-          <h2>Projects across design, content, and interactive technology.</h2>
-        </div>
+    <!-- PROJECTS: scrolling down moves the projects sideways -->
+    <section id="projects" class="work" aria-labelledby="work-title">
+      <div class="wrap work-intro">
+        <p class="label">Selected work</p>
+        <h2 id="work-title">Projects across design, content, and interactive technology.</h2>
+      </div>
 
-        <article class="featured-work reveal" data-tilt>
-          <div class="featured-content">
-            <div class="project-heading-row">
-              <p class="project-type">Featured case study · IAT 355</p>
-              <span class="project-year">2026</span>
-            </div>
+      <div class="rail">
+        <div class="pin">
+          <div class="track">
+            <article class="panel cinema" data-name="Modern Cinema">
+              <div class="panel-copy">
+                <p class="type">Featured case study · IAT 355 · 2026</p>
+                <h3>The Triad of Modern Cinema</h3>
+                <p>
+                  An interactive team website comparing Marvel, DC, and Pixar. I
+                  contributed to colour consistency, typography, chart sizing, and
+                  interface presentation to improve readability and strengthen the
+                  visual story.
+                </p>
+                <p class="tools">HTML, CSS, JavaScript, Vega-Lite</p>
+                <div class="actions">
+                  <a class="button" href="movie-case-study.html">Read case study</a>
+                  <a class="link" href="https://midas0901.github.io/Movie-website/" target="_blank" rel="noopener noreferrer">View live project</a>
+                </div>
+              </div>
+              <div class="art"><img src="images/home-cinema.jpg" alt="Homepage of The Triad of Modern Cinema, a movie studio data visualization website" /></div>
+            </article>
 
-            <h3>The Triad of Modern Cinema</h3>
-            <p class="project-subtitle">Movie studio data visualization website</p>
+            <article class="panel social" data-name="Social media">
+              <div class="panel-copy">
+                <p class="type">Social media & content</p>
+                <h3>Campaigns, Posters & Results</h3>
+                <p>
+                  Promotional posters, visual assets, campaign planning, and
+                  audience results from my Social Media Manager experience.
+                </p>
+                <div class="numbers">
+                  <p><strong>8.9K</strong> views</p>
+                  <p><strong>4.5K</strong> reached</p>
+                </div>
+                <div class="actions"><a class="button" href="social-media.html">Explore social media work</a></div>
+              </div>
+              <div class="art">
+                <img src="images/home-poster4.jpg" alt="Event poster welcoming UBC students to the SFU BSA autumn fair" />
+                <img src="images/home-poster2.jpg" alt="Save-the-date poster for the SFU BSA autumn fair on October 25" />
+                <img src="images/home-poster1.jpg" alt="Event poster for the SFU BSA autumn fair with time, place, and free entry" />
+              </div>
+            </article>
 
-            <p class="project-summary">
-              An interactive team website comparing Marvel, DC, and Pixar. I
-              contributed to colour consistency, typography, chart sizing, and
-              interface presentation to improve readability and strengthen the
-              visual story.
-            </p>
+            <article class="panel nilou" data-name="Nilou Florist">
+              <div class="panel-copy">
+                <p class="type">Interaction design · IAT 333</p>
+                <h3>Nilou Florist: Interactive Floral Lookbook</h3>
+                <p>
+                  A team concept for a one-woman floral studio. Customers browse
+                  past work by emotion, then send a guided request. I helped with
+                  research and planning, and coded three versions with Claude to
+                  help the team visualise the idea.
+                </p>
+                <p class="tools">UX Research, Journey Maps, Storyboards, HTML, CSS, JavaScript</p>
+                <div class="actions"><a class="button" href="nilou-case-study.html">Read the case study</a></div>
+              </div>
+              <div class="art">
+                <img src="images/home-nilou-globe.jpg" alt="Coded version showing photos of arrangements on a globe" />
+                <img src="images/home-nilou-notebook.jpg" alt="Coded version showing an open notebook with an orchid page" />
+                <img src="images/home-nilou-shelf.jpg" alt="Coded version showing a wooden bookshelf with six books" />
+              </div>
+            </article>
 
-            <div class="project-tags" aria-label="Tools used">
-              <span>HTML</span>
-              <span>CSS</span>
-              <span>JavaScript</span>
-              <span>Vega-Lite</span>
-            </div>
-
-            <div class="project-actions">
-              <a class="primary-button" href="movie-case-study.html">Read case study</a>
-              <a
-                class="text-button"
-                href="https://midas0901.github.io/Movie-website/"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                View live project <span aria-hidden="true">↗</span>
-              </a>
-            </div>
+            <article class="panel whisper" data-name="Whisper">
+              <div class="panel-copy">
+                <p class="type">UX research · IAT 351</p>
+                <h3>Whisper: Classroom Participation App</h3>
+                <p>
+                  An anonymous classroom participation concept designed to make
+                  live lectures more inclusive and easier to manage. As secondary
+                  researcher, I connected HCI principles to interface decisions,
+                  documented the design rationale, and supported the prototype design.
+                </p>
+                <p class="tools">UX Research, Documentation, Figma, HCI</p>
+                <div class="actions"><a class="button" href="whisper-case-study.html">Read the case study</a></div>
+              </div>
+              <div class="art">
+                <img src="images/home-whisper-16.jpg" alt="Whisper screen asking whether the user is a teacher or a student" />
+                <img src="images/home-whisper-48.jpg" alt="Whisper feed of incoming student questions" />
+                <img src="images/home-whisper-14.jpg" alt="Whisper login screen" />
+              </div>
+            </article>
           </div>
 
-          <div class="cinema-visual" aria-hidden="true">
-            <div class="visual-label">DATA / STORY / CINEMA</div>
-            <div class="data-line line-one"></div>
-            <div class="data-line line-two"></div>
-            <div class="data-line line-three"></div>
-            <div class="studio-bubbles">
-              <span>MARVEL</span>
-              <span>DC</span>
-              <span>PIXAR</span>
-            </div>
-            <p>03 studios<br />01 visual story</p>
+          <div class="controls">
+            <button type="button" id="previous" aria-label="Previous project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5m6-7-7 7 7 7" /></svg></button>
+            <div class="stops"></div>
+            <button type="button" id="next" aria-label="Next project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-7 7 7-7 7" /></svg></button>
           </div>
-        </article>
-
-        <div class="work-grid">
-          <article class="work-card social-work-card reveal" data-tilt>
-            <div class="card-number">01</div>
-            <p class="project-type">Social media & content</p>
-            <h3>Campaigns, Posters & Results</h3>
-            <p>
-              Promotional posters, visual assets, campaign planning, and
-              audience results from my Social Media Manager experience.
-            </p>
-
-            <div class="social-mini-metrics" aria-label="Selected campaign results">
-              <span><strong>8.9K</strong> views</span>
-              <span><strong>4.5K</strong> reached</span>
-            </div>
-
-            <a class="card-cta" href="social-media.html">
-              Explore social media work
-              <span aria-hidden="true">↗</span>
-            </a>
-          </article>
-
-          <article class="work-card whisper-work-card reveal" data-tilt>
-            <div class="card-number">02</div>
-            <p class="project-type">UX research · IAT 351</p>
-            <h3>Whisper — Classroom Participation App</h3>
-            <p>
-              An anonymous classroom participation concept designed to make
-              live lectures more inclusive and easier to manage. As lead
-              researcher, I connected HCI principles to interface decisions,
-              documented the design rationale, and supported the prototype design.
-            </p>
-
-            <div class="project-tags">
-              <span>UX Research</span>
-              <span>Documentation</span>
-              <span>Figma</span>
-              <span>HCI</span>
-            </div>
-
-            <a class="card-cta" href="whisper-case-study.html">
-              Read the case study
-              <span aria-hidden="true">↗</span>
-            </a>
-          </article>
-
-          <article class="work-card reveal" data-tilt>
-            <div class="card-number">03</div>
-            <p class="project-type">Creative coding · IAT 265</p>
-            <h3>Processing Games</h3>
-            <p>
-              Animated characters and interactive games developed with
-              object-oriented programming, movement systems, and collision
-              detection.
-            </p>
-
-            <div class="project-tags">
-              <span>Java</span>
-              <span>Processing</span>
-              <span>OOP</span>
-            </div>
-          </article>
         </div>
       </div>
     </section>
 
     <!-- EDUCATION -->
-    <section class="education-band">
-      <div class="container education-inner reveal">
+    <section class="education">
+      <div class="wrap">
         <div>
-          <p class="section-label">Education</p>
+          <p class="label">Education</p>
           <h2>Simon Fraser University</h2>
         </div>
-
-        <div class="education-details">
-          <p>Bachelor of Science</p>
-          <p>Interactive Arts & Technology</p>
-          <p>May 2023 - Present · Burnaby, BC</p>
-        </div>
+        <p>Bachelor of Science<br />Interactive Arts & Technology<br />May 2023 - Present · Burnaby, BC</p>
       </div>
     </section>
 
     <!-- CONTACT -->
-    <section id="contact" class="contact-section">
-      <div class="container contact-layout reveal">
-        <div>
-          <p class="section-label">Contact</p>
-          <h2>Let’s connect.</h2>
-        </div>
-
-        <div class="contact-copy">
+    <section id="contact" class="contact">
+      <div class="wrap">
+        <p class="label">Contact</p>
+        <h2>Let’s connect.</h2>
+        <div class="contact-row">
           <p>
             I’m always happy to connect about thoughtful opportunities in UX,
             digital content, social media, and creative technology.
           </p>
-
-          <div class="contact-actions">
-            <a class="primary-button" href="mailto:sba195@sfu.ca">Email me</a>
-            <a
-              class="text-button light-text-button"
-              href="https://github.com/saima-0"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              View GitHub <span aria-hidden="true">↗</span>
-            </a>
+          <div>
+            <div class="actions">
+              <a class="button" href="mailto:sba195@sfu.ca">Email me</a>
+              <a class="link" href="https://github.com/saima-0" target="_blank" rel="noopener noreferrer">View GitHub</a>
+            </div>
+            <p class="email">sba195@sfu.ca</p>
           </div>
-
-          <p class="email-text">sba195@sfu.ca</p>
         </div>
       </div>
     </section>
   </main>
 
   <footer>
-    <div class="container footer-content">
+    <div class="wrap">
       <p>Designed and developed by Saima Amin.</p>
       <p>HTML · CSS · JavaScript</p>
     </div>
   </footer>
 
-  <script src="main.js"></script>
+  <script src="home.js"></script>
 </body>
 </html>
